@@ -13,6 +13,9 @@ Learning to directly manipulate register values has merit, but massively slows d
 Texas Instruments Driver Library  
 http://www.ti.com/tool/SW-TM4C
 
+Additional Documentation  
+http://www.ti.com/tool/Ek-TM4C123Gxl
+
 Documentation on how to use this library is available at the link or in the docs/ directory in this repository. The code for the driver is also included in the repository under the driverlib/ directory.
 
 ### Real-Time Operating System
