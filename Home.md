@@ -1,0 +1,22 @@
+# LauncPadLMC Mini-RTOS
+
+The LaunchPadLMC Mini-RTOS is a bare-bones Real-Time Operating System for the Tiva C LaunchPad, targeting the University of Wisconsin at Madison's NASA Robotic Mining Competition robot. 
+
+## Project
+
+The project is developed using the Keil uVision Integrated Development Environment mainly because classes here at UW Madison use uVision to teach embedded programming. Anybody seeking to use a different IDE should be aware that the project uses Texas Instruments' driverlib. 
+
+### Texas Instruments Drivers
+
+Learning to directly manipulate register values has merit, but massively slows down development time. Therefore, we use the driver library published by Texas Instruments to handle direct register read/write.  
+
+Texas Instruments Driver Library  
+http://www.ti.com/tool/SW-TM4C
+
+Documentation on how to use this library is available at the link or in the docs/ directory in this repository. The code for the driver is also included in the repository under the driverlib/ directory.
+
+### Real-Time Operating System
+
+The RTOS is new and fully custom, and therefore feature-sparse. It is only intended to target the M4C123GH6PM on the Tiva C LaunchPad, and it exists for the sole purpose of driving UW Madison's Robotic Mining Competition robot. The RTOS includes almost no safety checks and offers a primitive API. This Wiki will constantly be updated as more details about the API as they become more set in stone. 
+
+This repository also includes a collection of tasks tailored to the UW Madison RMC robot. 
