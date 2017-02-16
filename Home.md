@@ -23,3 +23,11 @@ Documentation on how to use this library is available at the link or in the docs
 The RTOS is new and fully custom, and therefore feature-sparse. It is only intended to target the M4C123GH6PM on the Tiva C LaunchPad, and it exists for the sole purpose of driving UW Madison's Robotic Mining Competition robot. The RTOS includes almost no safety checks and offers a primitive API. This Wiki will constantly be updated as more details about the API as they become more set in stone. 
 
 This repository also includes a collection of tasks tailored to the UW Madison RMC robot. 
+
+The scheduler is a round-robin scheduler which runs every millisecond. On every scheduling run, the scheduler runs every task whose interval timer has run down, as well as every task for which an event has triggered. 
+
+Currently, the only supported event is an UART transmit or receive interrupt. This has been implemented to enable a debugging terminal over UART, although the terminal lacks much functionality. 
+
+The scheduler provides concurrency through the yield() call, and cannot yet preempt tasks that have run over their allotted time slot. There is a simple context switching mechanism which gives each task their own stack, but does not provide any memory protection. 
+
+Memory protection, task priority, and privilege control are all, as of yet, unimplemented. 
