@@ -31,3 +31,11 @@ Currently, the only supported event is an UART transmit or receive interrupt. Th
 The scheduler provides concurrency through the yield() call, and cannot yet preempt tasks that have run over their allotted time slot. There is a simple context switching mechanism which gives each task their own stack, but does not provide any memory protection. 
 
 Memory protection, task priority, and privilege control are all, as of yet, unimplemented. 
+
+## Debug
+
+Currently, the kernel provides two ways to print out to USB UART. These are the printlit() and kprintf() functions, defined in LMCterminal.h and implemented in LMCterminal.c.
+
+printlit() takes a string literal as input, and prints out out to USB UART.
+
+kprintf() takes parameters exactly like stdio printf(), but only %c, %i, %d, and %l are supported. 
