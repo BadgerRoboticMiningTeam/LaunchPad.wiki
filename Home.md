@@ -28,7 +28,7 @@ The scheduler is a round-robin scheduler which runs every millisecond. On every 
 
 Currently, the only supported event is an UART transmit or receive interrupt. This has been implemented to enable a debugging terminal over UART, although the terminal lacks much functionality. 
 
-The scheduler provides concurrency through the yield() call, and cannot yet preempt tasks that have run over their allotted time slot. There is a simple context switching mechanism which gives each task their own stack, but does not provide any memory protection. 
+The scheduler provides concurrency through the yield() call, and a simple context switching mechanism. Each task has a statically allocated stack space in memory, but no part of memory is protected from corruption. The scheduler will preempt tasks that overrun their allotted time slot, but right now allows programs to use up entire scheduling cycles. This means tasks that do not yield the processor can take up a disproportionate amount of CPU time. 
 
 Memory protection, task priority, and privilege control are all, as of yet, unimplemented. 
 
