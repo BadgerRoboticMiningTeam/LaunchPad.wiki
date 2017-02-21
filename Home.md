@@ -38,4 +38,4 @@ Currently, the kernel provides two ways to print out to USB UART. These are the 
 
 `printlit()` takes a string literal as input, and prints out out to USB UART.
 
-`kprintf()` takes parameters exactly like `stdio` `printf()`, but only `%c`, `%i`, `%d`, and `%l` are supported. 
+`kprintf()` takes parameters exactly like `stdio` `printf()`, but only `%c`, `%i`, `%d`, and `%l` are supported. `%l` also acts like `stdio` `printf()`'s `%ll`, taking an `uint64_t`. 
