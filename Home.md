@@ -32,6 +32,9 @@ The scheduler provides concurrency through the yield() call, and a simple contex
 
 Memory protection, task priority, and privilege control are all, as of yet, unimplemented. 
 
+### Tasks
+Two tasks are implemented. One task parses messages coming from UART using LMCterminal, and writes wheel speeds into a global variable. The second task translates the wheel speed into a PWM value, and sets PWM outputs accordingly. 
+
 ## Debug
 
 Currently, the kernel provides two ways to print out to USB UART. These are the `printlit()` and `kprintf()` functions, defined in LMCterminal.h and implemented in LMCterminal.c.
