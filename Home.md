@@ -36,8 +36,11 @@ Memory protection, task priority, and privilege control are all, as of yet, unim
 This repository includes four user tasks. 
 
 `blinky.c` The Blinky task periodically toggles the LaunchPad's user LED to indicate everything is okay. It also optionally prints debug information to USB UART.
+
 `ctrlLoop.c` The Control Loop task uses a PID loop to control PWM generators 0 and 1 in PWM peripheral 0. 
+
 `SerialReader.c` The Serial Reader task decodes Serial commands sent to the LaunchPad over USB UART. It currently only supports wheel speed commands. 
+
 `radio.c` The Radio task controls UART radio modules. Intended targets are the HM-10 and the BTM-05 BLE modules, but this task is in early development.
 
 ## Debug
