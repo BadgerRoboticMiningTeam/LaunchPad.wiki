@@ -24,13 +24,17 @@ The RTOS is new and fully custom, and therefore feature-sparse. It is only inten
 
 This repository also includes a collection of tasks tailored to the UW Madison RMC robot. 
 
-The scheduler is a round-robin scheduler which runs every millisecond. On every scheduling run, the scheduler runs every task whose interval timer has run down, as well as every task for which an event has triggered. 
+There is no intention of implementing memory protection, task priority, and privilege control for this year's competition.
 
-This RTOS supports callbacks for two events, UART events and Quadrature Encoder events. Even though the RTOS supports callbacks for UART events, the kernel manages all UART Tx and Rx interrupts, as well as all transmit and receive buffers and hardware FIFOs. User tasks should not attempt to interact with UART hardware FIFOs. 
+#### Scheduler
+
+The scheduler is a round-robin scheduler which runs every millisecond. On every scheduling run, the scheduler runs every task whose interval timer has run down, as well as every task for which an event has triggered. 
 
 The scheduler provides concurrency through the yield() call, and a simple context switching mechanism. Each task has a statically allocated stack space in memory, but no part of memory is protected from corruption. The scheduler will preempt tasks that overrun their allotted time slot, but right now allows programs to use up entire scheduling cycles. This means tasks that do not yield the processor can take up a disproportionate amount of CPU time. 
 
-Memory protection, task priority, and privilege control are all, as of yet, unimplemented. 
+#### Events
+
+This RTOS supports callbacks for two events, UART events and Quadrature Encoder events. Even though the RTOS supports callbacks for UART events, the kernel manages all UART Tx and Rx interrupts, as well as all transmit and receive buffers and hardware FIFOs. User tasks should not attempt to interact with UART hardware FIFOs. 
 
 ### Tasks
 This repository includes four user tasks. 
