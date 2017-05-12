@@ -26,14 +26,19 @@ This repository also includes a collection of tasks tailored to the UW Madison R
 
 The scheduler is a round-robin scheduler which runs every millisecond. On every scheduling run, the scheduler runs every task whose interval timer has run down, as well as every task for which an event has triggered. 
 
-Currently, the only supported event is an UART transmit or receive interrupt. This has been implemented to enable a debugging terminal over UART, although the terminal lacks much functionality. 
+This RTOS supports callbacks for two events, UART events and Quadrature Encoder events. Even though the RTOS supports callbacks for UART events, the kernel manages all UART Tx and Rx interrupts, as well as all transmit and receive buffers and hardware FIFOs. User tasks should not attempt to interact with UART hardware FIFOs. 
 
 The scheduler provides concurrency through the yield() call, and a simple context switching mechanism. Each task has a statically allocated stack space in memory, but no part of memory is protected from corruption. The scheduler will preempt tasks that overrun their allotted time slot, but right now allows programs to use up entire scheduling cycles. This means tasks that do not yield the processor can take up a disproportionate amount of CPU time. 
 
 Memory protection, task priority, and privilege control are all, as of yet, unimplemented. 
 
 ### Tasks
-Two tasks are implemented. One task parses messages coming from UART using LMCterminal, and writes wheel speeds into a global variable. The second task translates the wheel speed into a PWM value, and sets PWM outputs accordingly. 
+This repository includes four user tasks. 
+
+`blinky.c` The Blinky task periodically toggles the LaunchPad's user LED to indicate everything is okay. It also optionally prints debug information to USB UART.
+`ctrlLoop.c` The Control Loop task uses a PID loop to control PWM generators 0 and 1 in PWM peripheral 0. 
+`SerialReader.c` The Serial Reader task decodes Serial commands sent to the LaunchPad over USB UART. It currently only supports wheel speed commands. 
+`radio.c` The Radio task controls UART radio modules. Intended targets are the HM-10 and the BTM-05 BLE modules, but this task is in early development.
 
 ## Debug
 
